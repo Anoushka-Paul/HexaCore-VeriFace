@@ -19,6 +19,7 @@ dataset/
 # InsightFace model weights get auto-downloaded (~280MB) on first run —
 # no need to commit them, and GitHub will reject files this large anyway
 .insightface/
+.model-cache/
 
 # OS/editor junk
 .DS_Store

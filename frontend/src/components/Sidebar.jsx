@@ -8,7 +8,8 @@ import {
   Database, 
   History, 
   MapPin, 
-  LogOut 
+  LogOut,
+  ScanFace
 } from 'lucide-react';
 
 export default function Sidebar({ activeTab, setActiveTab, userRole }) {
@@ -16,6 +17,7 @@ export default function Sidebar({ activeTab, setActiveTab, userRole }) {
 
   const menuItems = [
     { id: 'search', label: 'Photo Search', icon: Camera, role: ['officer', 'admin'] },
+    { id: 'ai-check', label: 'AI Photo Check', icon: ScanFace, role: ['officer', 'admin'] },
     { id: 'sketch', label: 'Sketch Search', icon: Brush, role: ['officer', 'admin'] },
     { id: 'cctv', label: 'CCTV Scanner', icon: Tv, role: ['officer', 'admin'] },
     { id: 'map', label: 'Sightings Map', icon: MapPin, role: ['officer', 'admin'] },

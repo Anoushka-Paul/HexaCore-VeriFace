@@ -101,6 +101,17 @@ export const api = {
     return handleResponse(response);
   },
 
+  async checkAiImage(file) {
+    const formData = new FormData();
+    formData.append('file', file);
+    const response = await fetch(`${BASE_URL}/ai-image-check`, {
+      method: 'POST',
+      headers: getHeaders(true),
+      body: formData,
+    });
+    return handleResponse(response);
+  },
+
   async sketchSearch(sketchFile, style = 'cufs', category = 'all') {
     const formData = new FormData();
     formData.append('sketch', sketchFile);

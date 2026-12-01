@@ -8,6 +8,7 @@ import CctvScanner from './components/CctvScanner';
 import SightingsMap from './components/SightingsMap';
 import DatabaseRegistry from './components/DatabaseRegistry';
 import AuditTrail from './components/AuditTrail';
+import AIPhotoCheck from './components/AIPhotoCheck';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(api.isAuthenticated());
@@ -36,6 +37,8 @@ function App() {
     switch (activeTab) {
       case 'search':
         return <SearchPhoto />;
+      case 'ai-check':
+        return <AIPhotoCheck />;
       case 'sketch':
         return <SearchSketch />;
       case 'cctv':

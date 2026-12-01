@@ -9,6 +9,7 @@ VeriFace helps police reduce the time spent manually cross-referencing suspect s
 ## Features
 
 - **Photo search** — upload a photo and get the top five candidate matches.
+- **AI photo check** — authenticated officers and admins can check a JPEG, PNG, or WEBP image for AI-generation signals and see the model score, including an uncertainty result.
 - **Sketch search** — hand-drawn sketches are converted into photo-like images and then queried through the same face-search pipeline.
 - **CCTV scanning** — scan recorded footage for frame-level candidates, with evidence crops, timestamps, and an annotated review video.
 - **Missing persons mode** — reuse the search pipeline against a missing-persons database.
@@ -48,6 +49,12 @@ pip install -r requirements.txt
 python build_index.py --input dataset
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
+
+The first request to `POST /ai-image-check` downloads the pinned 328 MiB
+ONNX detector into `.model-cache/` and verifies its SHA-256 before running it
+locally. The download requires internet access once; uploaded image pixels are
+not sent to the model host. The score is probabilistic and is not proof of
+authenticity. See `THIRD_PARTY_NOTICES.md` for model attribution.
 
 ## Image search and multiple references
 
@@ -93,6 +100,7 @@ The response contains `matches` (frame number, timestamp, score, face box), grou
 ## API endpoints
 
 - `POST /search` — upload a photo or an image produced by the sketch module; returns the top five people.
+- `POST /ai-image-check` — authenticated officer/admin endpoint; returns `label`, AI probability, model confidence, and a caveat.
 - `POST /add-person` — add a new person or an additional reference image for an existing person.
 - `POST /cctv-scan` — upload CCTV video and target image; returns timestamps, candidate events, and artifact URLs.
 - `GET /cctv-jobs/{job_id}/results` — retrieve the saved scan JSON.

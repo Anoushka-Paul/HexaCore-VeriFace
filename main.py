@@ -29,11 +29,13 @@ from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile, Bac
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from auth_service import auth_app, require_role
 from insightface.app import FaceAnalysis
 from cctv_scan import run_cctv_scan
 from face_utils import DET_SIZE, MODEL_NAME, create_face_app, normalize_embedding, validate_single_face
 from sketch_models.sketch_to_photo import convert_sketch_to_photo
+from ai_image_check import as_http_error, check_upload
 
 # Paths are resolved relative to this file's location, not the current
 # working directory — so `uvicorn` works the same regardless of which
@@ -328,6 +330,19 @@ async def search(
     log_search(file.filename, results[0] if results else None)
 
     return results
+
+
+@app.post("/ai-image-check")
+async def ai_image_check(
+    file: UploadFile = File(..., description="JPEG, PNG, or WEBP image to check"),
+    current_user=Depends(require_role("officer", "admin")),
+):
+    """Check an uploaded image with the local AI-generated image detector."""
+    try:
+        contents = await file.read(10 * 1024 * 1024 + 1)
+        return await run_in_threadpool(check_upload, contents, file.content_type)
+    except Exception as exc:
+        raise as_http_error(exc) from exc
 
 
 @app.post("/add-person")
