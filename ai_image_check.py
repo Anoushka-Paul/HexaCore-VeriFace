@@ -1,4 +1,4 @@
-"""Local AI-generated image check backed by the pinned LocalLens model export."""
+"""Local AI-generated image check backed by a pinned SigLIP ONNX checkpoint."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ MODEL_URL = (
 )
 MODEL_SHA256 = "833aca871660f97422cab0fbd365c36fd2b1226e97c30ca31c95a08391e64124"
 MODEL_BYTES = 343_469_739
-MODEL_NAME = "SigLIP AI vs Human (LocalLens pinned ONNX export)"
+MODEL_NAME = "SigLIP AI vs Human (pinned ONNX checkpoint)"
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 MAX_IMAGE_PIXELS = 40_000_000
 ALLOWED_CONTENT_TYPES = {"image/jpeg", "image/png", "image/webp"}

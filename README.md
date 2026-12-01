@@ -51,10 +51,10 @@ uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 The first request to `POST /ai-image-check` downloads the pinned 328 MiB
-ONNX detector into `.model-cache/` and verifies its SHA-256 before running it
-locally. The download requires internet access once; uploaded image pixels are
-not sent to the model host. The score is probabilistic and is not proof of
-authenticity. See `THIRD_PARTY_NOTICES.md` for model attribution.
+ONNX checkpoint from [Skarn55/ai_detection](https://huggingface.co/Skarn55/ai_detection)
+into `.model-cache/` and verifies its SHA-256 before running it locally. The
+download requires internet access once; uploaded image pixels are not sent to
+the model host. The score is probabilistic and is not proof of authenticity.
 
 ## Image search and multiple references
 
